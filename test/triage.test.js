@@ -48,6 +48,20 @@ test('selects a matching skill when inputs are present', () => {
   assert.equal(result.action, 'use-skill');
   assert.equal(result.selectedSkill, 'repo-to-content-skill');
 });
+test('selects equal-score candidates by name regardless of catalog order', () => {
+  const alpha = { name: 'alpha-writer', triggers: ['launch'] };
+  const beta = { name: 'beta-writer', triggers: ['launch'] };
+  const requests = [
+    { request: 'write a launch update', catalog: [beta, alpha] },
+    { request: 'write a launch update', catalog: [alpha, beta] }
+  ];
+
+  for (const input of requests) {
+    const result = triageSkillIntake(input);
+    assert.equal(result.selectedSkill, 'alpha-writer');
+    assert.deepEqual(result.candidates.map(({ name }) => name), ['alpha-writer', 'beta-writer']);
+  }
+});
 test('asks for missing required inputs', () => {
   const result = triageSkillIntake({ request: 'make a repo launch post', catalog });
   assert.equal(result.action, 'ask-for-input');
