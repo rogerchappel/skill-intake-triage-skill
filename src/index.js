@@ -10,7 +10,7 @@ export function triageSkillIntake(input) {
   const request = normalizeText(input.request ?? '');
   const catalog = input.catalog;
   const blocked = detectUnsafe(request);
-  const candidates = catalog.map((skill) => scoreSkill(request, skill)).filter((item) => item.score > 0).sort((a, b) => b.score - a.score);
+  const candidates = catalog.map((skill) => scoreSkill(request, skill)).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || a.skill.name.localeCompare(b.skill.name));
   const best = candidates[0];
   const missingInputs = best ? requiredInputs(best.skill).filter((item) => !hasInput(request, item)) : [];
   const declaredSideEffects = normalizeSideEffects(best?.skill.sideEffects);
