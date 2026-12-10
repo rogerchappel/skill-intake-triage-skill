@@ -10,7 +10,8 @@ if (args.length !== 2 || args[0] !== '--fixture' || !args[1] || args[1].startsWi
   process.exitCode = 2;
 } else {
   try {
-    const input = JSON.parse(readFileSync(args[1], 'utf8'));
+    const contents = readFileSync(args[1], 'utf8').replace(/^\uFEFF/, '');
+    const input = JSON.parse(contents);
     console.log(formatTriageReport(triageSkillIntake(input)));
   } catch (error) {
     const detail = error instanceof SyntaxError

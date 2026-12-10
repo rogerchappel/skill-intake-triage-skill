@@ -20,6 +20,16 @@ test('preserves the documented CLI invocation', () => {
   assert.equal(result.stderr, '');
 });
 
+test('accepts a UTF-8 BOM before a valid JSON fixture', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'skill-intake-cli-'));
+  const fixture = join(directory, 'bom.json');
+  await writeFile(fixture, `\uFEFF${JSON.stringify({ request: 'use writer', catalog: [{ name: 'writer' }] })}`, 'utf8');
+  const result = run(['--fixture', fixture]);
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /Selected skill: writer/);
+  assert.equal(result.stderr, '');
+});
+
 test('reports long-form prohibitions as local-only constraints', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'skill-intake-cli-'));
   const fixture = join(directory, 'prohibition.json');
