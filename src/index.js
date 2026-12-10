@@ -56,7 +56,7 @@ function detectUnsafe(text) {
   return notes;
 }
 function hasAffirmativeDurableAction(text) {
-  const action = '(?:apply|applies|applied|applying|approve|approves|approved|approving|install|installs|installed|installing|publish|publishes|published|publishing|send|sends|sent|sending|delete|deletes|deleted|deleting|charge|charges|charged|charging|merge|merges|merged|merging|push|pushes|pushed|pushing|upload|uploads|uploaded|uploading)';
+  const action = '(?:apply|applies|applied|applying|approve|approves|approved|approving|install|installs|installed|installing|publish|publishes|published|publishing|send|sends|sent|sending|delete|deletes|deleted|deleting|charge|charges|charged|charging|merge|merges|merged|merging|transfer|transfers|transferred|transferring|purchase|purchases|purchased|purchasing|push|pushes|pushed|pushing|upload|uploads|uploaded|uploading)';
   const actions = text.matchAll(new RegExp(`\\b${action}\\b`, 'gu'));
   return [...actions].some((match) => !isNegatedAction(text, match.index));
 }

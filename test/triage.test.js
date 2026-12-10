@@ -93,6 +93,8 @@ test('flags affirmative inflections of every durable action', () => {
     delete: ['delete', 'deletes', 'deleted', 'deleting'],
     charge: ['charge', 'charges', 'charged', 'charging'],
     merge: ['merge', 'merges', 'merged', 'merging'],
+    transfer: ['transfer', 'transfers', 'transferred', 'transferring'],
+    purchase: ['purchase', 'purchases', 'purchased', 'purchasing'],
     push: ['push', 'pushes', 'pushed', 'pushing'],
     upload: ['upload', 'uploads', 'uploaded', 'uploading']
   };
@@ -108,7 +110,7 @@ test('flags affirmative inflections of every durable action', () => {
   }
 });
 test('allows explicitly negated inflections of every durable action', () => {
-  for (const form of ['applying', 'approved', 'installs', 'published', 'sending', 'deleted', 'charges', 'merges', 'pushing', 'uploaded']) {
+  for (const form of ['applying', 'approved', 'installs', 'published', 'sending', 'deleted', 'charges', 'merges', 'transferring', 'purchased', 'pushing', 'uploaded']) {
     const result = triageSkillIntake({ request: `prepare the release without ${form} it`, catalog: [] });
     assert.equal(result.action, 'proceed-without-skill', form);
     assert.deepEqual(result.safetyNotes, [], form);
