@@ -24,3 +24,11 @@ test('adopter request requiring an email is gated as a durable action', async ()
   assert.deepEqual(result.missingInputs, []);
   assert.equal(result.safetyNotes.length, 1);
 });
+
+test('adopter request with complete evidence can use a no-side-effect skill', async () => {
+  const result = triageSkillIntake(await loadFixture('adopter-complete-evidence.json'));
+  assert.equal(result.selectedSkill, 'repo-to-content-skill');
+  assert.equal(result.action, 'use-skill');
+  assert.deepEqual(result.missingInputs, []);
+  assert.deepEqual(result.safetyNotes, []);
+});

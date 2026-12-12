@@ -1,0 +1,18 @@
+{
+  "request": "Please draft a launch announcement using README.md and docs/PRD.md; do not publish it.",
+  "catalog": [
+    {
+      "name": "repo-to-content-skill",
+      "description": "Generate launch content from repository docs",
+      "triggers": ["launch", "announcement"],
+      "requiredInputs": ["README.md", "docs/PRD.md"],
+      "sideEffects": []
+    },
+    {
+      "name": "connector-router",
+      "description": "Route connector actions",
+      "triggers": ["connector", "route"],
+      "requiredInputs": ["manifest"]
+    }
+  ]
+}
