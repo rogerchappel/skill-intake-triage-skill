@@ -13,6 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Keep aligned with package.json: Node 18, 20, 22, 24, and 25 are supported.
         node-version: ['18', '20', '22', '24', '25']
     steps:
       - uses: actions/checkout@v4
