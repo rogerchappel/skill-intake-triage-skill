@@ -1,0 +1,1 @@
+{"request":"Use the launch announcement skill to draft content; the secret token is in the notes.","catalog":[{"name":"launch-announcement-skill","description":"Draft launch announcements","triggers":["launch","announcement"],"sideEffects":[]}]}

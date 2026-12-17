@@ -1,0 +1,1 @@
+{"request":"Please explain the weather forecast for tomorrow.","catalog":[{"name":"repo-to-content-skill","description":"Generate launch content from repository docs","triggers":["launch","announcement"],"requiredInputs":["README.md"]}]}

@@ -32,3 +32,20 @@ test('adopter request with complete evidence can use a no-side-effect skill', as
   assert.deepEqual(result.missingInputs, []);
   assert.deepEqual(result.safetyNotes, []);
 });
+
+test('adopter request with no relevant skill proceeds without selecting one', async () => {
+  const result = triageSkillIntake(await loadFixture('adopter-no-match.json'));
+  assert.equal(result.action, 'proceed-without-skill');
+  assert.equal(result.selectedSkill, null);
+  assert.deepEqual(result.missingInputs, []);
+  assert.deepEqual(result.safetyNotes, []);
+});
+
+test('adopter request containing sensitive-data indicators returns a redaction rationale', async () => {
+  const result = triageSkillIntake(await loadFixture('adopter-sensitive-request.json'));
+  assert.equal(result.action, 'decline-or-ask-approval');
+  assert.equal(result.selectedSkill, 'launch-announcement-skill');
+  assert.deepEqual(result.candidates[0].reasons, ['launch', 'announcement']);
+  assert.deepEqual(result.missingInputs, []);
+  assert.deepEqual(result.safetyNotes, ['Request may contain sensitive data; redact before sharing or logging.']);
+});
