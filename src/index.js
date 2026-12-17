@@ -94,6 +94,7 @@ function normalizeSideEffects(sideEffects) {
 }
 function hasInput(request, item) { return matchesTerm(request, normalizeText(item)); }
 export function formatTriageReport(result) {
-  const lines = ['# Skill Intake Triage', `Action: ${result.action}`, `Selected skill: ${result.selectedSkill ?? 'none'}`, `Missing inputs: ${result.missingInputs.length ? result.missingInputs.join(', ') : 'none'}`, 'Safety notes:', ...(result.safetyNotes.length ? result.safetyNotes.map((note) => `- ${note}`) : ['- none'])];
+  const reportField = (value) => String(value).replace(/[\r\n\u2028\u2029]+/g, ' ').replace(/[\\`*_{}\[\]()#+!|>~]/g, '\\$&');
+  const lines = ['# Skill Intake Triage', `Action: ${String(result.action).replace(/[\r\n\u2028\u2029]+/g, ' ')}`, `Selected skill: ${reportField(result.selectedSkill ?? 'none')}`, `Missing inputs: ${result.missingInputs.length ? result.missingInputs.map(reportField).join(', ') : 'none'}`, 'Safety notes:', ...(result.safetyNotes.length ? result.safetyNotes.map((note) => `- ${reportField(note)}`) : ['- none'])];
   return lines.join('\n');
 }
