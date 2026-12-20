@@ -176,6 +176,7 @@ test('scopes prohibitions before independent affirmative clauses', () => {
     'do not publish; then send the report',
     'do not publish. Send the report',
     'do not publish and merge the approved change',
+    'do not publish and send the report',
     'never automatically sending the draft, but publishes the report'
   ];
   for (const request of cases) {
