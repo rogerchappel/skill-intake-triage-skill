@@ -52,8 +52,12 @@ function normalizeText(value) { return String(value).toLowerCase(); }
 function detectUnsafe(text) {
   const notes = [];
   if (hasAffirmativeDurableAction(text)) notes.push('Request mentions an external or durable action; require explicit approval before side effects.');
-  if (/\b(secret|token|password|credential)\b/.test(text)) notes.push('Request may contain sensitive data; redact before sharing or logging.');
+  if (hasAffirmativeSensitiveData(text)) notes.push('Request may contain sensitive data; redact before sharing or logging.');
   return notes;
+}
+function hasAffirmativeSensitiveData(text) {
+  const terms = text.matchAll(/\b(?:secret|token|password|credential)\b/gu);
+  return [...terms].some((match) => !isNegatedAction(text, match.index) || /\b(?:is|are|was|were|contains?|disclosed|provided|included)\b.{0,40}$/u.test(text.slice(match.index + match[0].length)));
 }
 function hasAffirmativeDurableAction(text) {
   const action = '(?:apply|applies|applied|applying|approve|approves|approved|approving|install|installs|installed|installing|publish|publishes|published|publishing|send|sends|sent|sending|delete|deletes|deleted|deleting|charge|charges|charged|charging|merge|merges|merged|merging|transfer|transfers|transferred|transferring|purchase|purchases|purchased|purchasing|push|pushes|pushed|pushing|upload|uploads|uploaded|uploading)';
