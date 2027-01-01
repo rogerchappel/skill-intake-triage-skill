@@ -13,8 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Keep aligned with package.json: Node 18, 20, 22, 24, and 25 are supported.
-        node-version: ['18', '20', '22', '24', '25']
+        # Exercise every major in package.json's >=18 <26 support range.
+        node-version: ['18', '19', '20', '21', '22', '23', '24', '25']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
