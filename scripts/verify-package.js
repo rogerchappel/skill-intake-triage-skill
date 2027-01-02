@@ -5,20 +5,21 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { assertRequiredPackageFiles } from './package-contents.js';
 
-const output = execFileSync('npm', ['pack', '--json'], {
-  encoding: 'utf8',
-  stdio: ['ignore', 'pipe', 'inherit']
-});
-const [manifest] = JSON.parse(output);
-
-if (!manifest?.files || !manifest.filename) {
-  throw new Error('npm pack did not return a package file manifest and archive');
-}
-
-assertRequiredPackageFiles(manifest.files.map(({ path }) => `package/${path}`));
 const tempDir = mkdtempSync(join(tmpdir(), 'skill-intake-package-'));
 try {
-  execFileSync('tar', ['-xzf', join(process.cwd(), manifest.filename), '-C', tempDir], { stdio: 'inherit' });
+  const packDir = mkdtempSync(join(tempDir, 'pack-'));
+  const output = execFileSync('npm', ['pack', '--json', '--pack-destination', packDir], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'inherit']
+  });
+  const [manifest] = JSON.parse(output);
+
+  if (!manifest?.files || !manifest.filename) {
+    throw new Error('npm pack did not return a package file manifest and archive');
+  }
+
+  assertRequiredPackageFiles(manifest.files.map(({ path }) => `package/${path}`));
+  execFileSync('tar', ['-xzf', join(packDir, manifest.filename), '-C', tempDir], { stdio: 'inherit' });
   const packageDir = join(tempDir, 'package');
   const pkg = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8'));
   const exportPath = pkg.exports?.['./schemas/intake-fixture.v1.schema.json'];
@@ -31,5 +32,4 @@ try {
   console.log(`package contents and schema export ok (${manifest.files.length} files)`);
 } finally {
   rmSync(tempDir, { recursive: true, force: true });
-  rmSync(join(process.cwd(), manifest.filename), { force: true });
 }
